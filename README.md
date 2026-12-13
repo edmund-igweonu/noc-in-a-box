@@ -1,6 +1,6 @@
-# Lab 20: NOC in a Box
+# NOC in a Box
 
-This is the capstone for the repo. It ties most of the earlier labs together into one fictional company network and then runs it like a small NOC would: central logging, AAA, a monitoring dashboard, config backups, and a set of incident tickets worked from the dashboard.
+This is the capstone of my [hybrid-physical-virtual-lab](https://github.com/edmund-igweonu/hybrid-physical-virtual-lab), where it started as lab 20. It ties most of the earlier labs there together into one fictional company network and then runs it like a small NOC would: central logging, AAA, a monitoring dashboard, config backups, and a set of incident tickets worked from the dashboard.
 
 The company has two sites. HQ and the branch are both physical Cisco 881 routers, connected across a virtual MPLS L3VPN carrier running in GNS3. An encrypted DMVPN tunnel rides on top of the carrier. HQ hosts the shared services (syslog, TACACS+, RADIUS, NTP) and the Grafana dashboard. The branch gets those services through the tunnel.
 
@@ -108,7 +108,7 @@ Getting accounting logs out of the container took some work. The container forwa
 
 ### Monitoring
 
-The Grafana and Loki stack from lab 13 got reused. Promtail reads the per-device files in `/var/log/remote/` and labels them by job (`router`, `switch`, `tacacs`) and host. The stack still runs from the lab 13 folder, so the changes for this lab are there: the `network-devices` job in [`13-wan-monitoring/promtail/promtail-config.yaml`](../13-wan-monitoring/promtail/promtail-config.yaml) and the `/var/log/remote` mount in [`13-wan-monitoring/docker-compose.yml`](../13-wan-monitoring/docker-compose.yml).
+The Grafana and Loki stack from [lab 13](https://github.com/edmund-igweonu/hybrid-physical-virtual-lab/tree/main/13-wan-monitoring) got reused. Promtail reads the per-device files in `/var/log/remote/` and labels them by job (`router`, `switch`, `tacacs`) and host. The stack still runs from the lab 13 folder, so the changes for this lab are there: the `network-devices` job in [`13-wan-monitoring/promtail/promtail-config.yaml`](https://github.com/edmund-igweonu/hybrid-physical-virtual-lab/blob/main/13-wan-monitoring/promtail/promtail-config.yaml) and the `/var/log/remote` mount in [`13-wan-monitoring/docker-compose.yml`](https://github.com/edmund-igweonu/hybrid-physical-virtual-lab/blob/main/13-wan-monitoring/docker-compose.yml).
 
 Each 881 runs an EEM applet that logs "NOC heartbeat" every 5 minutes. The dashboard has a heartbeat tile per router that goes red if nothing has come in for 15 minutes. The 2950's IOS is too old for EEM, so it doesn't get one.
 
